@@ -14,7 +14,8 @@ GAP = 0.3                    # clearance between neighbouring pieces (0.15 mm ta
 FMARGIN = 0.2                # extra frame clearance outside the square, so pieces sit 0.35 mm off the wall
 FB, FR = 3.0, 2.0            # frame floor and rim height above the floor (pieces stand 3 mm proud)
 FW = 6.0                     # frame wall
-RC = 1.5                     # rounded piece corners
+FRC = 1.0                    # frame opening corner radius (was 1.2; with RC 0.6 the medium piece corner sat 0.25 mm off the wall, now 0.33)
+RC = 0.6                     # rounded piece corners (was 1.5: left a 1.7 mm hole where four pieces meet; 0.6 matches the bevel)
 
 # piece outlines on the 4 x 4 grid; verified below to tile the square exactly
 RAW = {
@@ -52,7 +53,7 @@ def frame():
     outer = inner + 2 * FW
     h = FB + FR
     m = body(rrect(outer, outer, 7.0), h, c=0.6, top=True, bottom=True)
-    m = m - ext(rrect(inner, inner, 1.2), FR + 0.1, FB)
+    m = m - ext(rrect(inner, inner, FRC), FR + 0.1, FB)
     lg = ext(affinity.scale(logo(0, 0, 1.2), -1, 1, origin=(0, 0)), 0.6, -0.01)
     return m - lg, outer, h
 
