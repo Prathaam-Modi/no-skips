@@ -639,16 +639,19 @@
  },
  "P2_tangram/P2_piece_red.3mf": {
   "ok": true,
-  "time_s": 1063,
-  "grams": 7.8,
+  "time_s": 1113,
+  "grams": 8.1,
   "plates": 1,
-  "when": "2026-11-29 06:25 UTC",
+  "when": "2026-11-29 17:22 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
-   "wall_loops": "3"
+   "wall_loops": "3",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1"
   },
-  "hours": 0.3,
+  "hours": 0.31,
   "file": "P2_tangram/P2_piece_red.gcode.3mf"
  },
  "P2_tangram/P2_frame.3mf": {
@@ -794,16 +797,19 @@
  },
  "P2_tangram/P2_piece_red_x2.3mf": {
   "ok": true,
-  "time_s": 1709,
-  "grams": 15.6,
+  "time_s": 1807,
+  "grams": 16.2,
   "plates": 1,
-  "when": "2026-11-29 06:25 UTC",
+  "when": "2026-11-29 17:22 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
-   "wall_loops": "3"
+   "wall_loops": "3",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1"
   },
-  "hours": 0.47,
+  "hours": 0.5,
   "file": "P2_tangram/P2_piece_red_x2.gcode.3mf"
  },
  "_trials/queen_T1.3mf": {
