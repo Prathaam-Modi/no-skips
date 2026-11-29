@@ -1,4 +1,979 @@
 {
+ "P1_crosses/P1_1_coaster_BLACK_x9.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 1042.5,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 58.6,
+   "flat": 39.9,
+   "on_model": 43.4,
+   "height": 90.0
+  }
+ },
+ "P1_crosses/P1_2_x_inlay_IVORY_x9.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P1_crosses/P1_3_o_inlay_RED_x9.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P1_crosses/P1_4_caddy_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 564.8,
+   "on_model": 56.1,
+   "height": 52.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 564.8,
+   "on_model": 56.1,
+   "height": 52.0
+  }
+ },
+ "P2_tangram/P2_1_large_a_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 64.1,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "x-90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 66.9
+  }
+ },
+ "P2_tangram/P2_2_large_b_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 64.1,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "y+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 66.9
+  }
+ },
+ "P2_tangram/P2_3_medium_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 45.0,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 66.1
+  }
+ },
+ "P2_tangram/P2_4_small_a_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 31.5,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "y-90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 33.1
+  }
+ },
+ "P2_tangram/P2_5_square_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 37.6,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 66.6
+  }
+ },
+ "P2_tangram/P2_6_para_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 45.0,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "y+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 98.8
+  }
+ },
+ "P2_tangram/P2_7_small_b_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 31.5,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 33.1
+  }
+ },
+ "P2_tangram/P2_8_frame_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 189.1,
+   "on_model": 0.0,
+   "height": 5.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 189.1,
+   "on_model": 0.0,
+   "height": 5.0
+  }
+ },
+ "P3_chess/P3_10_rook_i_IVORY_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 80.3,
+   "on_model": 12.0,
+   "height": 36.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.2,
+   "flat": 41.3,
+   "on_model": 3.8,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_11_knight_i_IVORY_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 74.0,
+   "on_model": 5.8,
+   "height": 40.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.2,
+   "flat": 31.3,
+   "on_model": 3.8,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_12_bishop_i_IVORY_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 51.2,
+   "on_model": 0.0,
+   "height": 44.0
+  },
+  "best": "y+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 4.7,
+   "on_model": 4.7,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_13_queen_i_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 60.4,
+   "on_model": 9.3,
+   "height": 48.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 37.5,
+   "on_model": 9.3,
+   "height": 48.0
+  }
+ },
+ "P3_chess/P3_14_queen_dot_i_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P3_chess/P3_15_king_i_IVORY.stl": {
+  "current": {
+   "overhang": 1.0,
+   "flat": 82.9,
+   "on_model": 15.7,
+   "height": 52.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.7,
+   "flat": 60.2,
+   "on_model": 9.4,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_16_king_top_i_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P3_chess/P3_1_pawn_b_BLACK_x8.stl": {
+  "current": {
+   "overhang": 1.9,
+   "flat": 37.0,
+   "on_model": 1.9,
+   "height": 32.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 1.9,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 32.0
+  }
+ },
+ "P3_chess/P3_2_rook_b_BLACK_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 80.3,
+   "on_model": 12.0,
+   "height": 36.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.2,
+   "flat": 41.3,
+   "on_model": 3.8,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_3_knight_b_BLACK_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 74.0,
+   "on_model": 5.8,
+   "height": 40.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.2,
+   "flat": 31.3,
+   "on_model": 3.8,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_4_bishop_b_BLACK_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 51.2,
+   "on_model": 0.0,
+   "height": 44.0
+  },
+  "best": "y+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 4.7,
+   "on_model": 4.7,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_5_queen_b_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 60.4,
+   "on_model": 9.3,
+   "height": 48.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 37.5,
+   "on_model": 9.3,
+   "height": 48.0
+  }
+ },
+ "P3_chess/P3_6_queen_dot_b_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P3_chess/P3_7_king_b_BLACK.stl": {
+  "current": {
+   "overhang": 1.0,
+   "flat": 82.9,
+   "on_model": 15.7,
+   "height": 52.0
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 0.7,
+   "flat": 60.2,
+   "on_model": 9.4,
+   "height": 22.0
+  }
+ },
+ "P3_chess/P3_8_king_top_b_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P3_chess/P3_9_pawn_i_IVORY_x8.stl": {
+  "current": {
+   "overhang": 1.9,
+   "flat": 37.0,
+   "on_model": 1.9,
+   "height": 32.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 1.9,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 32.0
+  }
+ },
+ "P3_chess_board/P3_10_testkey_3dot_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  }
+ },
+ "P3_chess_board/P3_11_testkey_4dot_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  }
+ },
+ "P3_chess_board/P3_1_quad_A_BLACK_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 16253.2,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 725.6,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P3_chess_board/P3_2_quad_A_ivory_IVORY_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P3_chess_board/P3_3_quad_B_BLACK_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 16240.1,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 725.6,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P3_chess_board/P3_4_quad_B_ivory_IVORY_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P3_chess_board/P3_5_key_IVORY_x8.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.1
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.1
+  }
+ },
+ "P3_chess_board/P3_6_coupon_left_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 4.0,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "y-90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 28.0
+  }
+ },
+ "P3_chess_board/P3_7_coupon_right_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 4.0,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "y+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 28.0
+  }
+ },
+ "P3_chess_board/P3_8_testkey_1dot_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  }
+ },
+ "P3_chess_board/P3_9_testkey_2dot_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.0
+  }
+ },
+ "P3_chess_case/P3_1_tray_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 160.4,
+   "on_model": 0.0,
+   "height": 15.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 160.4,
+   "on_model": 0.0,
+   "height": 15.2
+  }
+ },
+ "P3_chess_case/P3_2_lid_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 160.4,
+   "on_model": 0.0,
+   "height": 13.4
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 160.4,
+   "on_model": 0.0,
+   "height": 13.4
+  }
+ },
+ "P3_pawn_test/P3_1_pawn_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 245.0,
+   "on_model": 216.3,
+   "height": 40.9
+  },
+  "best": "x+90",
+  "best_score": {
+   "overhang": 324.0,
+   "flat": 52.1,
+   "on_model": 24.3,
+   "height": 28.0
+  }
+ },
+ "P4_ludo/P4_centre_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 1780.1,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 211.0,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P4_ludo/P4_centre_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_centre_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_coupon_joint_left_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 21.4,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "y-90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 9.1,
+   "on_model": 0.0,
+   "height": 29.9
+  }
+ },
+ "P4_ludo/P4_coupon_joint_right_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 21.4,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "y+90",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 9.1,
+   "on_model": 0.0,
+   "height": 29.9
+  }
+ },
+ "P4_ludo/P4_coupon_seat_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 157.8,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 29.0,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P4_ludo/P4_key_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.1
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 3.1
+  }
+ },
+ "P4_ludo/P4_peg_bone_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 25.1
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 25.1
+  }
+ },
+ "P4_ludo/P4_peg_night_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 25.1
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 25.1
+  }
+ },
+ "P4_ludo/P4_peg_red_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 25.1
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 25.1
+  }
+ },
+ "P4_ludo/P4_peg_tri_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 10.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 10.0
+  }
+ },
+ "P4_ludo/P4_peg_tri_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 4.5
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 4.5
+  }
+ },
+ "P4_ludo/P4_peg_tri_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 10.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 10.6
+  }
+ },
+ "P4_ludo/P4_tile_bone_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 21653.4,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 335.7,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P4_ludo/P4_tile_bone_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_tile_night_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 6276.2,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 335.7,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P4_ludo/P4_tile_night_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_tile_red_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 21774.4,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 335.7,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P4_ludo/P4_tile_red_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_tile_red_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_tile_tri_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 16353.1,
+   "on_model": 0.0,
+   "height": 6.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 335.7,
+   "on_model": 0.0,
+   "height": 6.0
+  }
+ },
+ "P4_ludo/P4_tile_tri_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
+ "P4_ludo/P4_tile_tri_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.2
+  }
+ },
  "P6A_deck_box/P6A_10_coupon_lid_27_BLACK.stl": {
   "current": {
    "overhang": 3.1,
@@ -312,6 +1287,201 @@
    "flat": 0.0,
    "on_model": 0.0,
    "height": 3.0
+  }
+ },
+ "P6B_hand_rack/P6B_1_rack_night_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 27.7,
+   "on_model": 0.0,
+   "height": 22.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 27.7,
+   "on_model": 0.0,
+   "height": 22.0
+  }
+ },
+ "P6B_hand_rack/P6B_2_rack_cap_night_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.0
+  }
+ },
+ "P6B_hand_rack/P6B_3_rack_bone_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 27.7,
+   "on_model": 0.0,
+   "height": 22.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 27.7,
+   "on_model": 0.0,
+   "height": 22.0
+  }
+ },
+ "P6B_hand_rack/P6B_4_rack_cap_bone_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.0
+  }
+ },
+ "P6B_hand_rack/P6B_5_coupon_BLACK_x2.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 22.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 22.0
+  }
+ },
+ "P6B_hand_rack/P6B_6_coupon_cap_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 1.0
+  }
+ },
+ "P6C_dealer_button/P6C_1_dealer_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 199.5,
+   "on_model": 0.0,
+   "height": 9.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 136.1,
+   "on_model": 0.0,
+   "height": 9.0
+  }
+ },
+ "P6C_dealer_button/P6C_2_dealer_front_dealer_RED.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P6C_dealer_button/P6C_3_big_blind_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 210.2,
+   "on_model": 0.0,
+   "height": 7.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 141.5,
+   "on_model": 0.0,
+   "height": 7.0
+  }
+ },
+ "P6C_dealer_button/P6C_4_big_blind_front_bb_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P6C_dealer_button/P6C_5_small_blind_IVORY.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 162.5,
+   "on_model": 0.0,
+   "height": 7.0
+  },
+  "best": "flip",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 150.2,
+   "on_model": 0.0,
+   "height": 7.0
+  }
+ },
+ "P6C_dealer_button/P6C_6_small_blind_front_sb_BLACK.stl": {
+  "current": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 0.0,
+   "flat": 0.0,
+   "on_model": 0.0,
+   "height": 0.6
+  }
+ },
+ "P7_dice/P7_die.stl": {
+  "current": {
+   "overhang": 2.4,
+   "flat": 3.1,
+   "on_model": 0.0,
+   "height": 15.0
+  },
+  "best": "as is",
+  "best_score": {
+   "overhang": 2.4,
+   "flat": 3.1,
+   "on_model": 0.0,
+   "height": 15.0
   }
  }
 }

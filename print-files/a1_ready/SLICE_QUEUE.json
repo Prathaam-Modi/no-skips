@@ -1,3 +1,67 @@
 {
- "jobs": []
+ "jobs": [
+  {
+   "project": "P7_dice/P7_test_3colour.3mf",
+   "layer": "0.12",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  },
+  {
+   "project": "P7_dice/P7_bone_x1.3mf",
+   "layer": "0.12",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  },
+  {
+   "project": "P7_dice/P7_night_x1.3mf",
+   "layer": "0.12",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  },
+  {
+   "project": "P7_dice/P7_red_x1.3mf",
+   "layer": "0.12",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  },
+  {
+   "project": "P7_dice/P7_bone_x1_020.3mf",
+   "layer": "0.20",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  },
+  {
+   "project": "P7_dice/P7_bone_x1_016.3mf",
+   "layer": "0.16",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  },
+  {
+   "project": "P7_dice/P7_bone_x5.3mf",
+   "layer": "0.12",
+   "over": {
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "wall_loops": "3"
+   }
+  }
+ ]
 }
