@@ -1491,5 +1491,17 @@
   },
   "hours": 1.25,
   "file": "P7_dice/P7_bone_x5.gcode.3mf"
+ },
+ "P7_dice/P7_test_3colour_byobject.3mf": {
+  "ok": false,
+  "error": "Bambu Studio: Object conflicts were detected when using print-by-object mode. Please verify the slicing of all plates in Bambu Studio before uploading. (code -63)",
+  "when": "2026-11-29 19:32 UTC",
+  "layer": "0.12",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3",
+   "print_sequence": "by object"
+  }
  }
 }
