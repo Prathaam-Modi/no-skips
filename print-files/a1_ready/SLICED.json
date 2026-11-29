@@ -1386,5 +1386,110 @@
   },
   "hours": 0.8,
   "file": "P4_ludo/P4_coupon_joint.gcode.3mf"
+ },
+ "P7_dice/P7_test_3colour.3mf": {
+  "ok": true,
+  "time_s": 30407,
+  "grams": 114.4,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.12",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 8.45,
+  "file": "P7_dice/P7_test_3colour.gcode.3mf"
+ },
+ "P7_dice/P7_bone_x1.3mf": {
+  "ok": true,
+  "time_s": 1498,
+  "grams": 4.1,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.12",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 0.42,
+  "file": "P7_dice/P7_bone_x1.gcode.3mf"
+ },
+ "P7_dice/P7_night_x1.3mf": {
+  "ok": true,
+  "time_s": 1498,
+  "grams": 4.1,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.12",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 0.42,
+  "file": "P7_dice/P7_night_x1.gcode.3mf"
+ },
+ "P7_dice/P7_red_x1.3mf": {
+  "ok": true,
+  "time_s": 1498,
+  "grams": 4.1,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.12",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 0.42,
+  "file": "P7_dice/P7_red_x1.gcode.3mf"
+ },
+ "P7_dice/P7_bone_x1_020.3mf": {
+  "ok": true,
+  "time_s": 1091,
+  "grams": 4.1,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.20",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 0.3,
+  "file": "P7_dice/P7_bone_x1_020.gcode.3mf"
+ },
+ "P7_dice/P7_bone_x1_016.3mf": {
+  "ok": true,
+  "time_s": 1240,
+  "grams": 4.1,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.16",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 0.34,
+  "file": "P7_dice/P7_bone_x1_016.gcode.3mf"
+ },
+ "P7_dice/P7_bone_x5.3mf": {
+  "ok": true,
+  "time_s": 4513,
+  "grams": 20.2,
+  "plates": 1,
+  "when": "2026-11-29 19:29 UTC",
+  "layer": "0.12",
+  "over": {
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "wall_loops": "3"
+  },
+  "hours": 1.25,
+  "file": "P7_dice/P7_bone_x5.gcode.3mf"
  }
 }
