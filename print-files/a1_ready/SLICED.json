@@ -625,38 +625,38 @@
  },
  "P2_tangram/P2_pieces_ivory.3mf": {
   "ok": true,
-  "time_s": 4414,
-  "grams": 53.7,
+  "time_s": 4522,
+  "grams": 53.9,
   "plates": 1,
-  "when": "2026-11-25 15:50 UTC",
+  "when": "2026-11-29 06:25 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
    "wall_loops": "3"
   },
-  "hours": 1.23,
+  "hours": 1.26,
   "file": "P2_tangram/P2_pieces_ivory.gcode.3mf"
  },
  "P2_tangram/P2_piece_red.3mf": {
   "ok": true,
-  "time_s": 1053,
+  "time_s": 1063,
   "grams": 7.8,
   "plates": 1,
-  "when": "2026-11-25 15:50 UTC",
+  "when": "2026-11-29 06:25 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
    "wall_loops": "3"
   },
-  "hours": 0.29,
+  "hours": 0.3,
   "file": "P2_tangram/P2_piece_red.gcode.3mf"
  },
  "P2_tangram/P2_frame.3mf": {
   "ok": true,
-  "time_s": 4611,
+  "time_s": 4596,
   "grams": 58.6,
   "plates": 1,
-  "when": "2026-11-25 15:50 UTC",
+  "when": "2026-11-29 06:25 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
@@ -766,24 +766,24 @@
  },
  "P2_tangram/P2_pieces_black.3mf": {
   "ok": true,
-  "time_s": 4414,
-  "grams": 53.7,
+  "time_s": 4522,
+  "grams": 53.9,
   "plates": 1,
-  "when": "2026-11-26 15:46 UTC",
+  "when": "2026-11-29 06:25 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
    "wall_loops": "3"
   },
-  "hours": 1.23,
+  "hours": 1.26,
   "file": "P2_tangram/P2_pieces_black.gcode.3mf"
  },
  "P2_tangram/P2_frame_ivory.3mf": {
   "ok": true,
-  "time_s": 4603,
+  "time_s": 4613,
   "grams": 58.6,
   "plates": 1,
-  "when": "2026-11-26 15:46 UTC",
+  "when": "2026-11-29 06:25 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
@@ -794,10 +794,10 @@
  },
  "P2_tangram/P2_piece_red_x2.3mf": {
   "ok": true,
-  "time_s": 1679,
+  "time_s": 1709,
   "grams": 15.6,
   "plates": 1,
-  "when": "2026-11-26 15:46 UTC",
+  "when": "2026-11-29 06:25 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "25%",
