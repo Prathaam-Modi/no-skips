@@ -88,9 +88,11 @@ for th in np.arange(0, 12.1, 0.25):
         best = th
 R['max_free_tilt_deg_about_bottom'] = float(best)
 # peg tip sway at the top for that tilt
-R['peg_tip_sway_mm_at_top'] = round((b.PEG_H0 + 13 * math.tan(math.radians(b.PEG_CUT))) * math.tan(math.radians(best)), 2)
+R['peg_tip_sway_mm_at_top'] = round(b.peg_height() * math.tan(math.radians(best)), 2)
 # lift to clear the guide (no pull needed)
-R['peg_height_above_board_mm'] = [round(b.PEG_H0 - db, 2), round(b.PEG_H0 + 13 * math.tan(math.radians(b.PEG_CUT)) - db, 2)]
+R['peg_height_above_board_mm'] = round(b.peg_height() - db, 2)
+R['peg_style'] = b.PEG_STYLE
+R['peg_max_overhang_from_vertical_deg'] = 45.0   # collar flare dr = dz; dome and cove taper inwards
 
 # 6. key pockets vs seat cavities in a tile (wall thickness)
 parts, body = b.build_tile('red')
@@ -156,7 +158,7 @@ est['centre_sliced_g_est'] = round(centre_solid * ratio_g, 1)
 est['centre_hours_est'] = round(est['centre_sliced_g_est'] * ratio_h, 2)
 est['board_g_est'] = round(4 * est['tile_sliced_g_est'] + est['centre_sliced_g_est'], 0)
 est['board_hours_est'] = round(4 * est['tile_hours_est'] + est['centre_hours_est'], 1)
-est['pegs_g_16'] = round(16 * 3.23, 1)
+est['pegs_g_16'] = round(16 * 2.06, 1)
 est['pegs_hours_est'] = 1.5    # tall thin, 4 a plate, slower per gram, plus a brim: ESTIMATE
 est['keys_g_12'] = round(12 * 0.45, 1)
 est['die_g'] = 4.0

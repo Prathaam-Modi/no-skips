@@ -349,22 +349,72 @@ def build_key():
 
 
 # ---------------------------------------------------------------- pegs
+PEG_STYLE = 'crown'      # 'crown' (pawn: waist, flared collar, domed head), 'taper' (tapered column, one cut), 'cut' (v1 cylinder cut once)
+PEG_R = PEG_D / 2
+PEG_COVE0, PEG_COVE1 = 5.5, 10.5      # S-curve waist from full radius down to the neck
+PEG_NECK_R = 3.5
+PEG_NECK_TOP = 14.0
+PEG_HEAD_R = 5.6                      # flare at 45 deg (never past 45 deg overhang), then a dome
+PEG_BANDS = {'crown': (11.5, 16.0), 'taper': (10.0, 14.5), 'cut': (10.0, 14.5)}
+
+
+def peg_profile_pts(style):
+    pts = [(0, 0), (PEG_RB, 0), (PEG_R, PEG_FOOT), (PEG_R, PEG_COVE0)]
+    if style == 'crown':
+        for i in range(1, 13):
+            t = i / 12
+            pts.append((PEG_NECK_R + (PEG_R - PEG_NECK_R) * 0.5 * (1 + math.cos(math.pi * t)), PEG_COVE0 + (PEG_COVE1 - PEG_COVE0) * t))
+        pts.append((PEG_NECK_R, PEG_NECK_TOP))
+        z1 = PEG_NECK_TOP + (PEG_HEAD_R - PEG_NECK_R)          # 45 deg flare
+        pts.append((PEG_HEAD_R, z1))
+        for a in range(5, 91, 5):
+            pts.append((PEG_HEAD_R * math.cos(math.radians(a)), z1 + PEG_HEAD_R * math.sin(math.radians(a))))
+        pts[-1] = (0.0, pts[-1][1])
+        return pts
+    if style == 'taper':
+        top_r, z_top = 4.3, 21.0
+        for i in range(1, 9):
+            t = i / 8
+            pts.append((PEG_R + (top_r - PEG_R) * t, PEG_COVE0 + (z_top - PEG_COVE0) * t))
+        # 0.8 mm rounded shoulder, flat crown
+        for a in range(10, 91, 10):
+            pts.append((top_r - 0.8 + 0.8 * math.cos(math.radians(a)), z_top - 0.8 + 0.8 * math.sin(math.radians(a))))
+        pts.append((0.0, z_top))
+        return pts
+    raise ValueError(style)
+
+
 def peg_profile_solid(h_total=45.0):
     prof = CrossSection([np.array([[0, 0], [PEG_RB, 0], [PEG_D / 2, PEG_FOOT], [PEG_D / 2, h_total], [0, h_total]])])
     return Manifold.revolve(prof, SEG)
 
 
-def build_peg(cw):
-    s = peg_profile_solid()
-    t = math.tan(math.radians(PEG_CUT))
-    n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
-    off = -(PEG_H0 + (PEG_D / 2) * t) / nn
-    s = s.trim_by_plane(tuple(n / nn), off)
-    h_max = PEG_H0 + PEG_D * t
+def peg_height(style=None):
+    style = style or PEG_STYLE
+    if style == 'crown':
+        return PEG_NECK_TOP + (PEG_HEAD_R - PEG_NECK_R) + PEG_HEAD_R
+    if style == 'taper':
+        return 21.0
+    return PEG_H0 + PEG_D * math.tan(math.radians(PEG_CUT))
+
+
+def build_peg(cw, style=None):
+    style = style or PEG_STYLE
+    if style == 'cut':
+        s = peg_profile_solid()
+        t = math.tan(math.radians(PEG_CUT))
+        n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
+        off = -(PEG_H0 + (PEG_D / 2) * t) / nn
+        s = s.trim_by_plane(tuple(n / nn), off)
+    else:
+        s = Manifold.revolve(CrossSection([np.array(peg_profile_pts(style))]), SEG)
+        if style == 'taper':                     # one cut across the crown, the chess language (small, 12 deg)
+            t = math.tan(math.radians(12))
+            n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
+            s = s.trim_by_plane(tuple(n / nn), -(19.6) / nn)
     if cw != 'tri':
         return {'body': s}, s
-    zb = (10.0, 14.5)                          # black base 0-10, ivory ring 10-14.5, red above (cut face is red)
-    big = 80.0
+    zb = PEG_BANDS[style]
     blk = s.trim_by_plane((0, 0, -1), -zb[0])
     ivo = s.trim_by_plane((0, 0, 1), zb[0]).trim_by_plane((0, 0, -1), -zb[1])
     red = s.trim_by_plane((0, 0, 1), zb[1])
