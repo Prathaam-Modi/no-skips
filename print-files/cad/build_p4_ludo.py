@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""No Skips P4 Ludo: our own 4 player board, pegs and keys.
+
+Units mm. Display orientation: face (visible side) at z = T, back at z = 0, viewed from +z,
+x right, y up. Print orientation (exported) is the part rotated 180 deg about X so the
+visible face is on the bed.
+
+Board 360 x 360 mm (same footprint as the Six Cuts chess board), 15 x 15 cells of 24 mm.
+Pinwheel split: four IDENTICAL tiles (9 x 6 cells = 216 x 144 mm: one 6 x 6 yard + one 3 x 6 arm)
+round a 3 x 3 centre piece (72 x 72 mm). One tile geometry, four colourways.
+
+Needs: pip install manifold3d trimesh shapely rtree mapbox-earcut
+Run:   python build_p4_ludo.py [outdir]
+"""
+import sys, os, json, math, zipfile
+import numpy as np
+import trimesh
+from shapely.geometry import Polygon, Point, box, MultiPolygon
+from shapely import affinity
+from shapely.ops import unary_union
+import manifold3d as m3d
+from manifold3d import Manifold, CrossSection, FillRule, OpType
+
+# ---------------------------------------------------------------- parameters
+C = 24.0                 # cell pitch
+T = 6.0                  # board thickness
+BAND = 1.2               # colour inlay band under the visible face
+BEV = 0.6                # stepped bevel (3 steps of 0.2)
+CELL = 22.0              # track cell square (2.0 gap)
+MARGIN = (C - CELL) / 2
+PEG_D = 13.0
+SEAT_CLR = 0.2           # guide clearance per side
+SEAT_R = PEG_D / 2 + SEAT_CLR      # 6.7
+SEAT_GUIDE = BAND + 0.05 # straight guide wall depth (inlay band plus 0.05 so no two edges share a plane)
+SEAT_DEPTH = 4.2         # total depth to floor
+SEAT_RF = SEAT_R - (SEAT_DEPTH - SEAT_GUIDE)   # 3.7 floor radius (45 deg cone)
+PEG_FOOT = 2.6           # 45 deg foot chamfer height
+PEG_RB = PEG_D / 2 - PEG_FOOT                   # 3.9 bottom radius
+PEG_H0 = 16.0            # low side height
+PEG_CUT = 35.0           # top cut angle from horizontal, degrees
+KEY_T = 3.1              # production key (chess board rule: 0.1 shy of the pocket)
+POCKET_D = 3.2
+KEY_CLR = 0.2            # pocket clearance per side
+KEY_GROW = 0.175         # production key grown by this: gap 0.025 mm a side (owner picked this on the chess board keys, 27 Nov)
+INSET = 0.1              # seam edges pulled in 0.1 mm each: two pieces leave a 0.2 mm seam (as the chess quadrants)
+TILE_W, TILE_H = 9 * C, 6 * C
+CENTRE = 3 * C
+BOARD = 15 * C
+SEG = 64
+DENS = 1.24              # g/cm3 PLA
+
+COLOURWAYS = ['red', 'bone', 'night', 'tri']     # tile A (bottom left), then CCW: B, C, D
+GLYPH = {'red': 'circle', 'bone': 'square', 'night': 'triangle', 'tri': 'diamond'}
+
+
+# ---------------------------------------------------------------- helpers
+def cs_from_poly(poly):
+    polys = [poly] if isinstance(poly, Polygon) else list(poly.geoms)
+    contours = []
+    for p in polys:
+        if p.is_empty:
+            continue
+        contours.append(np.array(p.exterior.coords)[:-1])
+        for h in p.interiors:
+            contours.append(np.array(h.coords)[:-1])
+    return CrossSection(contours, FillRule.EvenOdd)
+
+
+def ext(poly, z0, z1):
+    if poly.is_empty:
+        return None
+    return Manifold.extrude(cs_from_poly(poly), z1 - z0).translate((0, 0, z0))
+
+
+def union_all(ms):
+    ms = [m for m in ms if m is not None]
+    return Manifold.batch_boolean(ms, OpType.Add) if len(ms) > 1 else ms[0]
+
+
+def to_trimesh(m):
+    mesh = m.to_mesh()
+    return trimesh.Trimesh(vertices=np.array(mesh.vert_properties)[:, :3],
+                           faces=np.array(mesh.tri_verts), process=False)
+
+
+def rsq(cx, cy, half, r=1.0):
+    return box(cx - half + r, cy - half + r, cx + half - r, cy + half - r).buffer(r, quad_segs=8)
+
+
+def circ(cx, cy, r, segs=SEG):
+    return Point(cx, cy).buffer(r, quad_segs=segs // 4)
+
+
+def seat_solid():
+    """Peg seat cavity, face at z=T: 1.2 straight guide, 45 deg cone, flat floor."""
+    prof = CrossSection([np.array([[0, T - SEAT_DEPTH], [SEAT_RF, T - SEAT_DEPTH], [SEAT_R, T - SEAT_GUIDE],
+                                   [SEAT_R, T + 0.2], [0, T + 0.2]])])
+    return Manifold.revolve(prof, SEG)
+
+
+def stepped_body(poly, z0=0.0, z1=T):
+    """Extrude poly with a 3 step 0.2 mm bevel at both faces."""
+    steps = [(-0.6, 0.0, 0.2), (-0.4, 0.2, 0.4), (-0.2, 0.4, 0.6),
+             (0.0, 0.6, T - 0.6),
+             (-0.2, T - 0.6, T - 0.4), (-0.4, T - 0.4, T - 0.2), (-0.6, T - 0.2, T)]
+    parts = []
+    for off, a, b in steps:
+        p = poly.buffer(off, join_style=2, mitre_limit=5) if off else poly
+        parts.append(ext(p, a, b))
+    return union_all(parts)
+
+
+# ---------------------------------------------------------------- glyphs
+def glyph(kind, cx, cy, s=1.0):
+    if kind == 'circle':
+        return circ(cx, cy, 6.0 * s)
+    if kind == 'square':
+        return box(cx - 5.5 * s, cy - 5.5 * s, cx + 5.5 * s, cy + 5.5 * s)
+    if kind == 'triangle':
+        r = 8.0 * s
+        return Polygon([(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
+                        for a in (90, 210, 330)])
+    if kind == 'diamond':
+        d = 7.8 * s
+        return Polygon([(cx, cy + d), (cx + d, cy), (cx, cy - d), (cx - d, cy)])
+    raise ValueError(kind)
+
+
+# ---------------------------------------------------------------- tri stripes
+def stripes(region, width, bbox_c, phase=0.37):
+    """Return (red, ivory) parts of region cut into diagonal R, I, K stripes (K = base shows)."""
+    cx, cy = bbox_c
+    R = 400
+    cols = {0: [], 1: [], 2: []}
+    n = int(2 * R / width) + 2
+    for i in range(-n // 2, n // 2 + 1):
+        band = box(i * width + phase, -R, (i + 1) * width + phase, R)
+        band = affinity.rotate(band, 45, origin=(0, 0))
+        band = affinity.translate(band, cx, cy)
+        cols[i % 3].append(band)
+    red = region.intersection(unary_union(cols[0]))
+    ivo = region.intersection(unary_union(cols[1]))
+    return red, ivo
+
+
+def fill(region, cw, centre, stripe_w):
+    """Colour a region by colourway: returns (red, ivory) polygons. Night/black = nothing."""
+    e = Polygon()
+    if cw == 'red':
+        return region, e
+    if cw == 'bone':
+        return e, region
+    if cw == 'night':
+        return e, e
+    return stripes(region, stripe_w, centre)
+
+
+# ---------------------------------------------------------------- tile
+def tile_outline():
+    pts = [(TILE_W - INSET, 0), (TILE_W - INSET, TILE_H - INSET), (0, TILE_H - INSET)]
+    pts += [(3 + 3 * math.cos(math.radians(a)), 3 + 3 * math.sin(math.radians(a))) for a in range(180, 271, 10)]
+    return Polygon(pts)
+
+
+def key_poly(u, v, ang):
+    """Bow tie key centred at (u, v) with the seam along direction ang (degrees)."""
+    p = Polygon([(-6, -4), (-3, 0), (-6, 4), (6, 4), (3, 0), (6, -4)])
+    p = affinity.rotate(p, ang, origin=(0, 0))
+    return affinity.translate(p, u, v)
+
+
+KEY_BASE = Polygon([(-6, -4), (-3, 0), (-6, 4), (6, 4), (3, 0), (6, -4)])   # u along seam, v across
+
+
+def tile_keys():
+    """Key centres and seam directions in tile local frame: (x, y, rot_deg).
+    rot 90: seam runs along y (u=y). rot 0: seam runs along x."""
+    ks = []
+    for y in (2 * C, 4 * C):                  # right edge, seam with the next tile
+        ks.append((TILE_W, y, 90))
+    for x in (2 * C, 4 * C):                  # top left edge, seam with the previous tile
+        ks.append((x, TILE_H, 0))
+    ks.append((7.5 * C, TILE_H, 0))           # top right edge, seam with the centre piece
+    return ks
+
+
+def key_shape(x, y, rot, grow=0.0):
+    p = KEY_BASE
+    if rot == 90:
+        # u along y, v along x: swap axes (u,v)->(v,u) means rotate by 90 then mirror not needed (symmetric)
+        p = affinity.rotate(p, 90, origin=(0, 0))
+    p = affinity.translate(p, x, y)
+    return p.buffer(grow, quad_segs=6) if grow else p
+
+
+def tile_seats():
+    s = []
+    for r in range(0, 6):
+        for c in (6, 8):
+            s.append(((c + .5) * C, (r + .5) * C))
+    for r in range(0, 6):
+        s.append((7.5 * C, (r + .5) * C))
+    for dx in (-17, 17):
+        for dy in (-17, 17):
+            s.append((3 * C + dx, 3 * C + dy))
+    return sorted(set(s))
+
+
+def tile_regions(cw, cut=True):
+    """Colour regions of one tile for colourway cw: (red poly, ivory poly)."""
+    red, ivo = [], []
+
+    # yard pad + keyline + glyph
+    pcx, pcy = 3 * C, 3 * C
+    pad = rsq(pcx, pcy, 60.0, 6.0)
+    key = pad.buffer(1.2 + 1.2, join_style=1).difference(pad.buffer(1.2, join_style=1))
+    ivo.append(key)
+    g = glyph(GLYPH[cw], pcx, pcy, 1.0)
+    pr, pi = fill(pad, cw, (pcx, pcy), 17.0)
+    if cw == 'red':
+        pr = pr.difference(g); ivo.append(g)
+    elif cw == 'bone':
+        pi = pi.difference(g)                 # black glyph (base shows)
+    elif cw == 'night':
+        ivo.append(g)                         # ivory glyph on black pad
+    else:
+        pr = pr.difference(g.buffer(1.4)); pi = pi.difference(g.buffer(1.4)); ivo.append(g)
+    red.append(pr); ivo.append(pi)
+
+    # track cells (ivory)
+    ring_cells = []
+    for r in range(0, 6):
+        for c in (6, 8):
+            ring_cells.append((c, r))
+    ring_cells.append((7, 0))
+    for (c, r) in ring_cells:
+        if (c, r) == (6, 0):
+            continue
+        ivo.append(rsq((c + .5) * C, (r + .5) * C, CELL / 2, 1.0))
+
+    # start cell (6, 0): fill + start ring
+    sc = ((6 + .5) * C, .5 * C)
+    cell = rsq(sc[0], sc[1], CELL / 2, 1.0)
+    ring = circ(*sc, 9.1).difference(circ(*sc, 7.9))
+    if cw == 'night':
+        ivo.append(ring)
+    else:
+        sr, si = fill(cell.difference(ring), cw, sc, 7.0)
+        red.append(sr); ivo.append(si)
+
+    # home strip (col 7, rows 1..5): one continuous runway
+    strip = box(7 * C + MARGIN, 1 * C + MARGIN, 8 * C - MARGIN, 6 * C - MARGIN)
+    if cw == 'night':
+        ivo.append(strip.difference(strip.buffer(-1.2)))
+    else:
+        sr, si = fill(strip, cw, (7.5 * C, 3.5 * C), 7.0)
+        red.append(sr); ivo.append(si)
+
+    red = unary_union(red); ivo = unary_union(ivo)
+    if cut:
+        seats = unary_union([circ(x, y, SEAT_R) for x, y in tile_seats()])
+        red = red.difference(seats); ivo = ivo.difference(seats)
+    return red, ivo
+
+
+def build_tile(cw, with_parts=True):
+    outline = tile_outline()
+    body = stepped_body(outline)
+    # seats
+    s = seat_solid()
+    body = body - union_all([s.translate((x, y, 0)) for x, y in tile_seats()])
+    # key pockets (from the back, z 0..KEY_T)
+    pockets = [ext(key_shape(x, y, r, KEY_CLR), -0.1, POCKET_D) for x, y, r in tile_keys()]
+    body = body - union_all(pockets)
+    # side flutes on the outer edges (bottom edge y=0 and left edge x=0), plain band at the face
+    tris = []
+    for x in np.arange(5.0, TILE_W - 2.0, 1.0):
+        tris.append(Polygon([(x - 0.4, -0.01), (x + 0.4, -0.01), (x, 0.2)]))
+    for y in np.arange(5.0, TILE_H - 2.0, 1.0):
+        tris.append(Polygon([(-0.01, y - 0.4), (-0.01, y + 0.4), (0.2, y)]))
+    fl = ext(unary_union(tris), BEV, T - BAND)
+    body = body - fl
+    red, ivo = tile_regions(cw)
+    r0, i0 = tile_regions(cw, cut=False)          # pocket in the base is the whole region (the seat cavity is already cut)
+    base = body - ext(unary_union([r0, i0]), T - BAND, T + 0.1)
+    parts = {'base': base}
+    if not ivo.is_empty:
+        parts['ivory'] = ext(ivo, T - BAND, T)
+    if not red.is_empty:
+        parts['red'] = ext(red, T - BAND, T)
+    return parts, body
+
+
+# ---------------------------------------------------------------- centre piece
+def centre_seats():
+    k = [-24.6, -8.2, 8.2, 24.6]
+    return [(CENTRE / 2 + x, CENTRE / 2 + y, 'ABCD'[(0 if (x < 0 and y < 0) else 1 if (x > 0 and y < 0) else 2 if (x > 0 and y > 0) else 3)])
+            for x in k for y in k]
+
+
+def build_centre(order=COLOURWAYS):
+    """Block owners: BL = tile A, BR = B, TR = C, TL = D (counter clockwise, same as the board)."""
+    outline = box(INSET, INSET, CENTRE - INSET, CENTRE - INSET)
+    body = stepped_body(outline)
+    seats = centre_seats()
+    s = seat_solid()
+    body = body - union_all([s.translate((x, y, 0)) for x, y, _ in seats])
+    ks = []
+    for (x, y, rot) in [(CENTRE / 2, 0, 0), (CENTRE, CENTRE / 2, 90), (CENTRE / 2, CENTRE, 0), (0, CENTRE / 2, 90)]:
+        ks.append(ext(key_shape(x, y, rot, KEY_CLR), -0.1, POCKET_D))
+    body = body - union_all(ks)
+    red, ivo = [], []
+    owner = {l: order['ABCD'.index(l)] for l in 'ABCD'}
+    for (x, y, l) in seats:
+        cw = owner[l]
+        cell = rsq(x, y, 7.6, 0.8)
+        r_, i_ = fill(cell, cw, (x, y), 5.0)
+        red.append(r_); ivo.append(i_)
+    # block glyphs at the block centres
+    centres = {'A': (CENTRE / 2 - 16.4, CENTRE / 2 - 16.4), 'B': (CENTRE / 2 + 16.4, CENTRE / 2 - 16.4),
+               'C': (CENTRE / 2 + 16.4, CENTRE / 2 + 16.4), 'D': (CENTRE / 2 - 16.4, CENTRE / 2 + 16.4)}
+    holes = []
+    for l, (gx, gy) in centres.items():
+        cw = owner[l]
+        g = glyph(GLYPH[cw], gx, gy, 0.5)
+        if cw == 'bone':
+            holes.append(g)            # black glyph on ivory cells (cut)
+        else:
+            ivo.append(g)
+    sc = unary_union([circ(x, y, SEAT_R) for x, y, _ in seats])
+    red_u = unary_union(red); ivo_u = unary_union(ivo)
+    redp = red_u.difference(sc)
+    ivop = ivo_u.difference(sc)
+    if holes:
+        ivop = ivop.difference(unary_union(holes))
+        ivo_u = ivo_u.difference(unary_union(holes))
+    base = body - ext(unary_union([red_u, ivo_u]), T - BAND, T + 0.1)
+    parts = {'base': base}
+    if not ivop.is_empty:
+        parts['ivory'] = ext(ivop, T - BAND, T)
+    if not redp.is_empty:
+        parts['red'] = ext(redp, T - BAND, T)
+    return parts, body
+
+
+# ---------------------------------------------------------------- key
+def build_key():
+    return ext(KEY_BASE.buffer(KEY_GROW, quad_segs=6), 0, KEY_T)
+
+
+# ---------------------------------------------------------------- pegs
+def peg_profile_solid(h_total=45.0):
+    prof = CrossSection([np.array([[0, 0], [PEG_RB, 0], [PEG_D / 2, PEG_FOOT], [PEG_D / 2, h_total], [0, h_total]])])
+    return Manifold.revolve(prof, SEG)
+
+
+def build_peg(cw):
+    s = peg_profile_solid()
+    t = math.tan(math.radians(PEG_CUT))
+    n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
+    off = -(PEG_H0 + (PEG_D / 2) * t) / nn
+    s = s.trim_by_plane(tuple(n / nn), off)
+    h_max = PEG_H0 + PEG_D * t
+    if cw != 'tri':
+        return {'body': s}, s
+    zb = (10.0, 14.5)                          # black base 0-10, ivory ring 10-14.5, red above (cut face is red)
+    big = 80.0
+    blk = s.trim_by_plane((0, 0, -1), -zb[0])
+    ivo = s.trim_by_plane((0, 0, 1), zb[0]).trim_by_plane((0, 0, -1), -zb[1])
+    red = s.trim_by_plane((0, 0, 1), zb[1])
+    return {'black': blk, 'ivory': ivo, 'red': red}, s
+
+
+# ---------------------------------------------------------------- export
+def to_print_orientation(m, h):
+    """Rotate 180 deg about X so the visible face (z=T) lies on the bed; shift y by h."""
+    mat = np.array([[1, 0, 0, 0], [0, -1, 0, h], [0, 0, -1, T], ])
+    return m.transform(mat)
+
+
+def write_stl(m, path):
+    to_trimesh(m).export(path)
+
+
+def mesh_stats(m):
+    tm = to_trimesh(m)
+    return dict(vol=float(m.volume()), g=float(m.volume()) / 1000 * DENS, wt=bool(tm.is_watertight),
+                bbox=[round(float(x), 3) for x in tm.extents])
+
+
+def write_3mf(path, objects):
+    """objects: list of (name, [(partname, Manifold, extruder 1..4)], (tx, ty, tz)).
+    Component objects with per part extruder assignment (Bambu Studio model_settings.config)."""
+    ns = 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'
+    res = []
+    items = []
+    cfg = []
+    oid = 1
+    for name, parts, (tx, ty, tz) in objects:
+        comp_ids = []
+        for pname, mm, ex in parts:
+            tm = to_trimesh(mm)
+            v = tm.vertices; f = tm.faces
+            vx = ''.join(f'<vertex x="{a:.5f}" y="{b:.5f}" z="{c:.5f}"/>' for a, b, c in v)
+            fx = ''.join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in f)
+            res.append(f'<object id="{oid}" type="model"><mesh><vertices>{vx}</vertices><triangles>{fx}</triangles></mesh></object>')
+            comp_ids.append((oid, pname, ex)); oid += 1
+        comps = ''.join(f'<component objectid="{i}"/>' for i, _, _ in comp_ids)
+        res.append(f'<object id="{oid}" type="model"><components>{comps}</components></object>')
+        items.append(f'<item objectid="{oid}" transform="1 0 0 0 1 0 0 0 1 {tx} {ty} {tz}" printable="1"/>')
+        pc = ''.join(f'<part id="{i}" subtype="normal_part"><metadata key="name" value="{pn}"/>'
+                     f'<metadata key="extruder" value="{ex}"/></part>' for i, pn, ex in comp_ids)
+        cfg.append(f'<object id="{oid}"><metadata key="name" value="{name}"/><metadata key="extruder" value="{comp_ids[0][2]}"/>{pc}</object>')
+        oid += 1
+    model = (f'<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="{ns}">'
+             f'<metadata name="Title">No Skips P4 Ludo</metadata><resources>{"".join(res)}</resources>'
+             f'<build>{"".join(items)}</build></model>')
+    ct = ('<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
+          '<Default Extension="config" ContentType="text/xml"/></Types>')
+    rels = ('<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        z.writestr('[Content_Types].xml', ct)
+        z.writestr('_rels/.rels', rels)
+        z.writestr('3D/3dmodel.model', model)
+        z.writestr('Metadata/model_settings.config',
+                   '<?xml version="1.0" encoding="UTF-8"?><config>' + ''.join(cfg) + '</config>')
+
+
+SLOT = {'base': 'BLACK', 'ivory': 'IVORY', 'red': 'RED'}
+
+
+def export_all(out):
+    """STLs in print orientation with repo naming P4_<part>_<COLOUR>.stl (colour = AMS slot: BLACK 1, RED 2, IVORY 3)."""
+    os.makedirs(out, exist_ok=True)
+    stats = {}
+    for cw in COLOURWAYS:
+        parts, body = build_tile(cw)
+        for k, m in parts.items():
+            write_stl(to_print_orientation(m, TILE_H), f'{out}/P4_tile_{cw}_{SLOT[k]}.stl')
+            stats[f'tile_{cw}_{k}'] = mesh_stats(m)
+    parts, body = build_centre()
+    for k, m in parts.items():
+        write_stl(to_print_orientation(m, CENTRE), f'{out}/P4_centre_{SLOT[k]}.stl')
+        stats[f'centre_{k}'] = mesh_stats(m)
+    key = build_key()
+    write_stl(key, f'{out}/P4_key_IVORY.stl')
+    stats['key'] = mesh_stats(key)
+    for cw in ('red', 'bone', 'night', 'tri'):
+        parts, s_ = build_peg(cw)
+        if cw == 'tri':
+            for k, col in (('black', 'BLACK'), ('ivory', 'IVORY'), ('red', 'RED')):
+                write_stl(parts[k], f'{out}/P4_peg_tri_{col}.stl')
+        else:
+            write_stl(s_, f'{out}/P4_peg_{cw}_{ {"red": "RED", "bone": "IVORY", "night": "BLACK"}[cw] }.stl')
+        stats[f'peg_{cw}'] = mesh_stats(s_)
+    json.dump(stats, open(f'{out}/stats.json', 'w'), indent=1)
+    return stats
+
+
+if __name__ == '__main__':
+    out = sys.argv[1] if len(sys.argv) > 1 else 'out'
+    st = export_all(out)
+    print(json.dumps({k: (round(v['g'], 2), v['wt']) for k, v in st.items()}, indent=0))
