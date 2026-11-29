@@ -1289,10 +1289,10 @@
  },
  "P4_ludo/P4_pegs_red_x4.3mf": {
   "ok": true,
-  "time_s": 3102,
-  "grams": 12.9,
+  "time_s": 2496,
+  "grams": 8.3,
   "plates": 1,
-  "when": "2026-11-29 19:18 UTC",
+  "when": "2026-11-29 19:25 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1302,15 +1302,15 @@
    "brim_width": "3",
    "brim_object_gap": "0.1"
   },
-  "hours": 0.86,
+  "hours": 0.69,
   "file": "P4_ludo/P4_pegs_red_x4.gcode.3mf"
  },
  "P4_ludo/P4_pegs_bone_x4.3mf": {
   "ok": true,
-  "time_s": 3103,
-  "grams": 12.9,
+  "time_s": 2496,
+  "grams": 8.3,
   "plates": 1,
-  "when": "2026-11-29 19:18 UTC",
+  "when": "2026-11-29 19:26 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1320,15 +1320,15 @@
    "brim_width": "3",
    "brim_object_gap": "0.1"
   },
-  "hours": 0.86,
+  "hours": 0.69,
   "file": "P4_ludo/P4_pegs_bone_x4.gcode.3mf"
  },
  "P4_ludo/P4_pegs_night_x4.3mf": {
   "ok": true,
-  "time_s": 3102,
-  "grams": 12.9,
+  "time_s": 2498,
+  "grams": 8.3,
   "plates": 1,
-  "when": "2026-11-29 19:18 UTC",
+  "when": "2026-11-29 19:26 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1338,15 +1338,15 @@
    "brim_width": "3",
    "brim_object_gap": "0.1"
   },
-  "hours": 0.86,
+  "hours": 0.69,
   "file": "P4_ludo/P4_pegs_night_x4.gcode.3mf"
  },
  "P4_ludo/P4_pegs_tri_x4.3mf": {
   "ok": true,
-  "time_s": 3855,
-  "grams": 16.2,
+  "time_s": 3276,
+  "grams": 11.8,
   "plates": 1,
-  "when": "2026-11-29 19:18 UTC",
+  "when": "2026-11-29 19:26 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1356,7 +1356,7 @@
    "brim_width": "3",
    "brim_object_gap": "0.1"
   },
-  "hours": 1.07,
+  "hours": 0.91,
   "file": "P4_ludo/P4_pegs_tri_x4.gcode.3mf"
  },
  "P4_ludo/P4_coupon_seat.3mf": {
