@@ -1,9 +1,9 @@
 {
  "tile_body_volumes": [
-  175736.213,
-  175736.213,
-  175736.213,
-  175736.213
+  173119.743,
+  173119.743,
+  173119.743,
+  173119.743
  ],
  "tile_bodies_identical": true,
  "assembly": {
@@ -58,58 +58,59 @@
   [
    1.5,
    6.45,
-   6.4,
-   0.05
+   6.3,
+   0.15
   ],
   [
    2.0,
    5.95,
-   5.9,
-   0.05
+   5.8,
+   0.15
   ],
   [
    2.5,
    5.45,
-   5.4,
-   0.05
+   5.3,
+   0.15
   ],
   [
    3.0,
    4.95,
-   4.9,
-   0.05
+   4.8,
+   0.15
   ],
   [
    3.5,
    4.45,
-   4.4,
-   0.05
+   4.3,
+   0.15
   ],
   [
    4.0,
    3.95,
-   3.9,
-   0.05
+   3.8,
+   0.15
   ]
  ],
  "seat": {
-  "opening_dia": 13.4,
-  "floor_dia": 7.5,
+  "opening_square": 13.4,
+  "opening_corner_r": 1.2,
+  "floor_square": 7.5,
   "depth": 4.2,
   "cone_angle_from_vertical": 45,
   "floor_bridge_span_mm": 7.5,
   "peg_bottom_to_floor_mm": 0.2
  },
  "peg_seated_interference_mm3": 0.0,
- "max_free_tilt_deg_about_bottom": 4.0,
- "peg_tip_sway_mm_at_top": 1.52,
- "peg_height_above_board_mm": 17.7,
- "peg_style": "crown",
+ "max_free_tilt_deg_about_bottom": 3.75,
+ "peg_tip_sway_mm_at_top": 1.77,
+ "peg_height_above_board_mm": 23.0,
+ "peg_style": "pyramid",
  "peg_max_overhang_from_vertical_deg": 45.0,
  "key_pocket_to_seat_min_wall_mm_tile": 1.87,
  "key_pocket_to_seat_plan_gap_mm": 1.1,
- "key_pocket_to_seat_plan_gap_centre_mm": 0.82,
- "key_pocket_to_seat_min_wall_mm_centre": 1.68,
+ "key_pocket_to_seat_plan_gap_centre_mm": 0.5,
+ "key_pocket_to_seat_min_wall_mm_centre": 1.44,
  "key": {
   "size": [
    12.35,
@@ -124,12 +125,12 @@
  "thin_features_mm2": {
   "red": 0.33,
   "bone": 0.33,
-  "night": 0.94,
-  "tri": 18.26
+  "night": 0.48,
+  "tri": 13.68
  },
  "overhang_tile": {
   "past_45deg_area_mm2": 0.0,
-  "flat_down_not_on_bed_area_mm2": 1399.99,
+  "flat_down_not_on_bed_area_mm2": 1667.12,
   "flat_down_levels": [
    0.2,
    0.4,
@@ -138,7 +139,7 @@
   ]
  },
  "bridges": {
-  "seat_floor_span_mm": 7.5,
+  "seat_floor_square_span_mm": 7.5,
   "key_pocket_roof": "none (pockets open to the back, which prints last)"
  },
  "tile_print_bbox": [
@@ -149,22 +150,22 @@
  "bed_fit": "tile 216 x 144 on the 256 x 256 bed: yes",
  "estimate": {
   "tile_solid_g": {
-   "red": 217.9,
-   "bone": 217.9,
-   "night": 217.9,
-   "tri": 217.9
+   "red": 214.7,
+   "bone": 214.7,
+   "night": 214.7,
+   "tri": 214.7
   },
-  "tile_sliced_g_est": 92.9,
-  "tile_hours_est": 2.08,
-  "centre_sliced_g_est": 12.3,
-  "centre_hours_est": 0.28,
-  "board_g_est": 384.0,
-  "board_hours_est": 8.6,
-  "pegs_g_16": 33.0,
+  "tile_sliced_g_est": 91.5,
+  "tile_hours_est": 2.05,
+  "centre_sliced_g_est": 11.3,
+  "centre_hours_est": 0.25,
+  "board_g_est": 377.0,
+  "board_hours_est": 8.4,
+  "pegs_g_16": 41.9,
   "pegs_hours_est": 1.5,
   "keys_g_12": 5.4,
   "die_g": 4.0,
-  "total_g_est": 426.0,
-  "total_hours_est": 10.7
+  "total_g_est": 428.0,
+  "total_hours_est": 10.5
  }
 }

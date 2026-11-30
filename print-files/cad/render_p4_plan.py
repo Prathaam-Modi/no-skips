@@ -51,7 +51,7 @@ def centre_geometry():
             holes.append(g)
         else:
             ivo.append(g)
-    sc = unary_union([b.circ(x, y, b.SEAT_R) for x, y, _ in seats])
+    sc = unary_union([b.seat_poly(x, y) for x, y, _ in seats])
     redp = unary_union(red).difference(sc)
     ivop = unary_union(ivo).difference(sc)
     if holes:
@@ -80,8 +80,9 @@ def main(out):
         draw_poly(ax, pi, IVORY, 2)
         draw_poly(ax, pr, RED, 2)
         for (x, y) in ps:
-            ax.add_patch(Circle((x, y), b.SEAT_R, fc=CONE, ec='#000', lw=0.4, zorder=4))
-            ax.add_patch(Circle((x, y), b.SEAT_RF, fc=SEAT, ec='none', zorder=5))
+            for poly, fc, z in ((b.seat_poly(x, y), CONE, 4), (b.rsq(x, y, b.SEAT_RF, 0.0), SEAT, 5)):
+                px, py = poly.exterior.xy
+                ax.fill(px, py, fc=fc, ec='#000' if z == 4 else 'none', lw=0.4, zorder=z)
     # seams
     for (po, *_rest) in pieces:
         x, y = po.exterior.xy

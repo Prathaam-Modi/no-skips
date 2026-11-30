@@ -7,12 +7,7 @@ import build_p4_ludo as b
 
 
 def seat_for(clr):
-    r = 6.5 + clr
-    old = (b.SEAT_R, b.SEAT_RF)
-    b.SEAT_R, b.SEAT_RF = r, r - 3.0
-    s = b.seat_solid()
-    b.SEAT_R, b.SEAT_RF = old
-    return s
+    return b.seat_solid(clr)
 
 
 def seat_coupon():

@@ -29,15 +29,15 @@ BEV = 0.6                # stepped bevel (3 steps of 0.2)
 CELL = 22.0              # track cell square (2.0 gap)
 MARGIN = (C - CELL) / 2
 PEG_D = 13.0
+RC_PEG = 1.0             # corner radius of the peg and of the chess blocks
 SEAT_CLR = 0.2           # guide clearance per side
-SEAT_R = PEG_D / 2 + SEAT_CLR      # 6.7
+SEAT_R = PEG_D / 2 + SEAT_CLR      # 6.7 (half width of the square seat)
+SEAT_RC = RC_PEG + SEAT_CLR        # 1.2 seat corner radius: the seat is the peg offset by 0.2
 SEAT_GUIDE = BAND + 0.05 # straight guide wall depth (inlay band plus 0.05 so no two edges share a plane)
 SEAT_DEPTH = 4.2         # total depth to floor
-SEAT_RF = SEAT_R - (SEAT_DEPTH - SEAT_GUIDE)   # 3.7 floor radius (45 deg cone)
-PEG_FOOT = 2.6           # 45 deg foot chamfer height
-PEG_RB = PEG_D / 2 - PEG_FOOT                   # 3.9 bottom radius
-PEG_H0 = 16.0            # low side height
-PEG_CUT = 35.0           # top cut angle from horizontal, degrees
+SEAT_RF = SEAT_R - (SEAT_DEPTH - SEAT_GUIDE)   # 3.75 floor half width (45 deg faces)
+PEG_FOOT = 2.7           # 45 deg foot chamfer height
+PEG_RB = PEG_D / 2 - PEG_FOOT                   # 3.8 bottom half width
 KEY_T = 3.1              # production key (chess board rule: 0.1 shy of the pocket)
 POCKET_D = 3.2
 KEY_CLR = 0.2            # pocket clearance per side
@@ -50,7 +50,7 @@ SEG = 64
 DENS = 1.24              # g/cm3 PLA
 
 COLOURWAYS = ['red', 'bone', 'night', 'tri']     # tile A (bottom left), then CCW: B, C, D
-GLYPH = {'red': 'circle', 'bone': 'square', 'night': 'triangle', 'tri': 'diamond'}
+GLYPH = {'red': 'heart', 'bone': 'diamond', 'night': 'spade', 'tri': 'club'}   # card suits: one per player
 
 
 # ---------------------------------------------------------------- helpers
@@ -91,11 +91,21 @@ def circ(cx, cy, r, segs=SEG):
     return Point(cx, cy).buffer(r, quad_segs=segs // 4)
 
 
-def seat_solid():
-    """Peg seat cavity, face at z=T: 1.2 straight guide, 45 deg cone, flat floor."""
-    prof = CrossSection([np.array([[0, T - SEAT_DEPTH], [SEAT_RF, T - SEAT_DEPTH], [SEAT_R, T - SEAT_GUIDE],
-                                   [SEAT_R, T + 0.2], [0, T + 0.2]])])
-    return Manifold.revolve(prof, SEG)
+def seat_poly(x=0.0, y=0.0, clr=SEAT_CLR):
+    return rsq(x, y, PEG_D / 2 + clr, RC_PEG + clr)
+
+
+def seat_solid(clr=SEAT_CLR):
+    """Square peg seat cavity (Six Cuts is built of rounded squares), face at z=T: 1.25 straight guide, 45 degree faces down to a
+    flat square floor. The seat is the peg offset by clr, so the corners match too."""
+    half, rc = PEG_D / 2 + clr, RC_PEG + clr
+    floor_half = half - (SEAT_DEPTH - SEAT_GUIDE)
+    zf, zg = T - SEAT_DEPTH, T - SEAT_GUIDE
+    # sharp cornered squares for the cone: every face is exactly 45 degrees, hips included (rounded corners would flatten to 55 degrees
+    # at the diagonal and need support); the corner room is free, the peg is held by the rounded guide above
+    sq = lambda h: box(-h, -h, h, h)
+    cone = Manifold.batch_hull([ext(sq(floor_half), zf, zf + 0.01), ext(sq(half), zg - 0.01, zg)])
+    return union_all([cone, ext(rsq(0, 0, half, rc), zg - 0.01, T + 0.2)])
 
 
 def stepped_body(poly, z0=0.0, z1=T):
@@ -112,18 +122,9 @@ def stepped_body(poly, z0=0.0, z1=T):
 
 # ---------------------------------------------------------------- glyphs
 def glyph(kind, cx, cy, s=1.0):
-    if kind == 'circle':
-        return circ(cx, cy, 6.0 * s)
-    if kind == 'square':
-        return box(cx - 5.5 * s, cy - 5.5 * s, cx + 5.5 * s, cy + 5.5 * s)
-    if kind == 'triangle':
-        r = 8.0 * s
-        return Polygon([(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
-                        for a in (90, 210, 330)])
-    if kind == 'diamond':
-        d = 7.8 * s
-        return Polygon([(cx, cy + d), (cx + d, cy), (cx, cy - d), (cx - d, cy)])
-    raise ValueError(kind)
+    """Card suit, 14.5 mm tall at s=1 (diamond a touch taller to match the optical weight of the others)."""
+    h = 14.5 * s * (1.1 if kind == 'diamond' else 1.0)
+    return affinity.translate(suit(kind, h), cx, cy)
 
 
 # ---------------------------------------------------------------- tri stripes
@@ -241,7 +242,7 @@ def tile_regions(cw, cut=True):
     # start cell (6, 0): fill + start ring
     sc = ((6 + .5) * C, .5 * C)
     cell = rsq(sc[0], sc[1], CELL / 2, 1.0)
-    ring = circ(*sc, 9.1).difference(circ(*sc, 7.9))
+    ring = rsq(sc[0], sc[1], 9.1, 2.2).difference(rsq(sc[0], sc[1], 7.9, 1.8))
     if cw == 'night':
         ivo.append(ring)
     else:
@@ -258,7 +259,7 @@ def tile_regions(cw, cut=True):
 
     red = unary_union(red); ivo = unary_union(ivo)
     if cut:
-        seats = unary_union([circ(x, y, SEAT_R) for x, y in tile_seats()])
+        seats = unary_union([seat_poly(x, y) for x, y in tile_seats()])
         red = red.difference(seats); ivo = ivo.difference(seats)
     return red, ivo
 
@@ -327,7 +328,7 @@ def build_centre(order=COLOURWAYS):
             holes.append(g)            # black glyph on ivory cells (cut)
         else:
             ivo.append(g)
-    sc = unary_union([circ(x, y, SEAT_R) for x, y, _ in seats])
+    sc = unary_union([seat_poly(x, y) for x, y, _ in seats])
     red_u = unary_union(red); ivo_u = unary_union(ivo)
     redp = red_u.difference(sc)
     ivop = ivo_u.difference(sc)
@@ -348,70 +349,89 @@ def build_key():
     return ext(KEY_BASE.buffer(KEY_GROW, quad_segs=6), 0, KEY_T)
 
 
-# ---------------------------------------------------------------- pegs
-PEG_STYLE = 'crown'      # 'crown' (pawn: waist, flared collar, domed head), 'taper' (tapered column, one cut), 'cut' (v1 cylinder cut once)
-PEG_R = PEG_D / 2
-PEG_COVE0, PEG_COVE1 = 5.5, 10.5      # S-curve waist from full radius down to the neck
-PEG_NECK_R = 3.5
-PEG_NECK_TOP = 14.0
-PEG_HEAD_R = 5.6                      # flare at 45 deg (never past 45 deg overhang), then a dome
-PEG_BANDS = {'crown': (11.5, 16.0), 'taper': (10.0, 14.5), 'cut': (10.0, 14.5)}
+# ---------------------------------------------------------------- pegs (Six Cuts language: rounded square, one cut, 0.6 mm edges, engraved glyph)
+PEG_STYLE = 'pyramid'    # 'cut' (square column, one 30 degree cut, glyph) or 'pyramid' (the chess pawn at peg size)
+PEG_CUT_DEG = 30.0       # the cut, same range as the chess tip angles (23 to 33 degrees)
+PEG_LOW = 20.0           # column height on the low side of the cut
+PEG_TOP_Z = 27.0         # pyramid height
+PEG_PLINTH = 5.4         # pyramid: straight plinth so the fit in the seat does not depend on the taper
+PEG_TIP = 1.8            # pyramid tip flat (pawn: 1.6)
+GLYPH_W = 1.0            # engraved stroke on pegs (chess uses 1.6 at four times the size)
+GLYPH_K = 0.75           # glyph scale: keeps the diamond inside the 8.8 mm face and inside the tri ivory band
+GLYPH_D = 0.5
+PEG_GLYPH_Z = {'cut': 14.0, 'pyramid': 13.5}
+PEG_BANDS = {'cut': (10.0, 18.0), 'pyramid': (10.0, 17.0)}     # tri: black below, ivory band, red above (red takes the cut face)
+PEG_GLYPH = {'red': 'heart', 'bone': 'diamond', 'night': 'spade', 'tri': 'club'}
 
 
-def peg_profile_pts(style):
-    pts = [(0, 0), (PEG_RB, 0), (PEG_R, PEG_FOOT), (PEG_R, PEG_COVE0)]
-    if style == 'crown':
-        for i in range(1, 13):
-            t = i / 12
-            pts.append((PEG_NECK_R + (PEG_R - PEG_NECK_R) * 0.5 * (1 + math.cos(math.pi * t)), PEG_COVE0 + (PEG_COVE1 - PEG_COVE0) * t))
-        pts.append((PEG_NECK_R, PEG_NECK_TOP))
-        z1 = PEG_NECK_TOP + (PEG_HEAD_R - PEG_NECK_R)          # 45 deg flare
-        pts.append((PEG_HEAD_R, z1))
-        for a in range(5, 91, 5):
-            pts.append((PEG_HEAD_R * math.cos(math.radians(a)), z1 + PEG_HEAD_R * math.sin(math.radians(a))))
-        pts[-1] = (0.0, pts[-1][1])
-        return pts
-    if style == 'taper':
-        top_r, z_top = 4.3, 21.0
-        for i in range(1, 9):
-            t = i / 8
-            pts.append((PEG_R + (top_r - PEG_R) * t, PEG_COVE0 + (z_top - PEG_COVE0) * t))
-        # 0.8 mm rounded shoulder, flat crown
-        for a in range(10, 91, 10):
-            pts.append((top_r - 0.8 + 0.8 * math.cos(math.radians(a)), z_top - 0.8 + 0.8 * math.sin(math.radians(a))))
-        pts.append((0.0, z_top))
-        return pts
-    raise ValueError(style)
+def suit(kind, h=6.4):
+    """Card suit as a solid shape, h mm tall, centred on the origin (suits: heart, diamond, spade, club)."""
+    C = lambda x, y, r: Point(x, y).buffer(r, quad_segs=16)
+    if kind in ('heart', 'spade'):
+        hp = unary_union([Polygon(np.vstack([np.array(c.convex_hull.exterior.coords), [(0, -1.0)]])).convex_hull
+                          for c in (C(-0.5, 0.5, 0.5), C(0.5, 0.5, 0.5))] + [Polygon([(-0.93, 0.3), (0.93, 0.3), (0, -1.0)])])
+        if kind == 'heart':
+            g = hp
+        else:
+            g = unary_union([affinity.scale(hp, 1, -1, origin=(0, 0)), Polygon([(-0.08, -0.4), (0.08, -0.4), (0.3, -1.0), (-0.3, -1.0)])])
+    elif kind == 'diamond':
+        g = Polygon([(0, 1.0), (0.68, 0), (0, -1.0), (-0.68, 0)])
+    else:   # club
+        g = unary_union([C(0, 0.58, 0.42), C(-0.5, -0.12, 0.42), C(0.5, -0.12, 0.42), Polygon([(-0.1, 0.1), (0.1, 0.1), (0.3, -1.0), (-0.3, -1.0)])])
+    x0, y0, x1, y1 = g.bounds
+    g = affinity.translate(g, -(x0 + x1) / 2, -(y0 + y1) / 2)
+    return affinity.scale(g, h / (y1 - y0), h / (y1 - y0), origin=(0, 0)).buffer(0.15, quad_segs=8).buffer(-0.15, quad_segs=8)
 
 
-def peg_profile_solid(h_total=45.0):
-    prof = CrossSection([np.array([[0, 0], [PEG_RB, 0], [PEG_D / 2, PEG_FOOT], [PEG_D / 2, h_total], [0, h_total]])])
-    return Manifold.revolve(prof, SEG)
+def peg_ring(kind):
+    return suit(kind)
+
+
+def soft(m, r=0.6, seg=16):
+    """Round every edge of a CONVEX solid to r mm (same look as the chess pawn's soft()): hull of small spheres on the eroded
+    vertices. Cleaner than Minkowski, whose sliver faces collapse to non-manifold edges when the STL is written in float32."""
+    sph = Manifold.sphere(r, seg)
+    v = np.asarray(m.minkowski_difference(sph).to_mesh().vert_properties)[:, :3]
+    d = np.asarray(sph.to_mesh().vert_properties)[:, :3]
+    return Manifold.hull_points((v[:, None, :] + d[None, :, :]).reshape(-1, 3))
+
+
+def peg_solid(style=None):
+    style = style or PEG_STYLE
+    h = PEG_D / 2
+    slab = lambda half, r, z: ext(rsq(0, 0, half, r), z, z + 0.01)
+    if style == 'cut':
+        m = Manifold.batch_hull([slab(PEG_RB, RC_PEG, 0), slab(h, RC_PEG, PEG_FOOT), slab(h, RC_PEG, 40.0)])
+        t = math.tan(math.radians(PEG_CUT_DEG))
+        n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
+        m = m.trim_by_plane(tuple(n / nn), -(PEG_LOW + h * t) / nn)
+    else:
+        m = Manifold.batch_hull([slab(PEG_RB, RC_PEG, 0), slab(h, RC_PEG, PEG_FOOT), slab(h, RC_PEG, PEG_PLINTH),
+                                 slab(PEG_TIP / 2, 0.5, PEG_TOP_Z)])
+    return soft(m)
 
 
 def peg_height(style=None):
     style = style or PEG_STYLE
-    if style == 'crown':
-        return PEG_NECK_TOP + (PEG_HEAD_R - PEG_NECK_R) + PEG_HEAD_R
-    if style == 'taper':
-        return 21.0
-    return PEG_H0 + PEG_D * math.tan(math.radians(PEG_CUT))
+    return PEG_LOW + PEG_D * math.tan(math.radians(PEG_CUT_DEG)) if style == 'cut' else PEG_TOP_Z
+
+
+def engrave_peg(m, kind, style):
+    """Glyph on the +y and -y faces (front and back), 0.6 mm deep, like the chess pieces."""
+    g = peg_ring(kind)
+    zc = PEG_GLYPH_Z[style]
+    if style == 'cut':
+        half, phi = PEG_D / 2, 0.0
+    else:
+        tp = (PEG_D / 2 - PEG_TIP / 2) / (PEG_TOP_Z - PEG_PLINTH)
+        half, phi = PEG_D / 2 - (zc - PEG_PLINTH) * tp, math.atan(tp)
+    cut = ext(g, -1.0, GLYPH_D).rotate((90 + math.degrees(phi), 0, 0)).translate((0, half, zc))
+    return m - union_all([cut, cut.rotate((0, 0, 180))])
 
 
 def build_peg(cw, style=None):
     style = style or PEG_STYLE
-    if style == 'cut':
-        s = peg_profile_solid()
-        t = math.tan(math.radians(PEG_CUT))
-        n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
-        off = -(PEG_H0 + (PEG_D / 2) * t) / nn
-        s = s.trim_by_plane(tuple(n / nn), off)
-    else:
-        s = Manifold.revolve(CrossSection([np.array(peg_profile_pts(style))]), SEG)
-        if style == 'taper':                     # one cut across the crown, the chess language (small, 12 deg)
-            t = math.tan(math.radians(12))
-            n = np.array([t, 0.0, -1.0]); nn = np.linalg.norm(n)
-            s = s.trim_by_plane(tuple(n / nn), -(19.6) / nn)
+    s = engrave_peg(peg_solid(style), PEG_GLYPH[cw], style)
     if cw != 'tri':
         return {'body': s}, s
     zb = PEG_BANDS[style]

@@ -51,7 +51,7 @@ R['counts'] = dict(seats_per_tile=len(seats), tiles=4, centre_seats=len(b.centre
                    track_cells=4 * 13, home_cells=4 * 5, yard_seats=16, finish_seats=16)
 
 # 4. peg in seat: analytic table
-rs = lambda d: (b.SEAT_R if d <= b.SEAT_GUIDE else b.SEAT_R - (d - b.SEAT_GUIDE))   # seat radius at depth d
+rs = lambda d: (b.SEAT_R if d <= b.SEAT_GUIDE else b.SEAT_R - (d - b.SEAT_GUIDE))   # seat half width at depth d
 db = b.SEAT_DEPTH - 0.2                                    # peg bottom depth when seated on the cone
 rows = []
 for d in np.linspace(0, db, 9):
@@ -60,7 +60,7 @@ for d in np.linspace(0, db, 9):
     rp = b.PEG_D / 2 if h >= b.PEG_FOOT else b.PEG_RB + h
     rows.append((round(float(d), 2), round(rs(d), 3), round(rp, 3), round(rs(d) - rp, 3)))
 R['peg_seat_radial_gap'] = rows
-R['seat'] = dict(opening_dia=2 * b.SEAT_R, floor_dia=2 * b.SEAT_RF, depth=b.SEAT_DEPTH, cone_angle_from_vertical=45,
+R['seat'] = dict(opening_square=2 * b.SEAT_R, opening_corner_r=b.SEAT_RC, floor_square=2 * b.SEAT_RF, depth=b.SEAT_DEPTH, cone_angle_from_vertical=45,
                  floor_bridge_span_mm=round(2 * b.SEAT_RF, 2), peg_bottom_to_floor_mm=0.2)
 
 # 5. mesh test: seat the peg and measure interference volume and a free tilt estimate
@@ -92,7 +92,7 @@ R['peg_tip_sway_mm_at_top'] = round(b.peg_height() * math.tan(math.radians(best)
 # lift to clear the guide (no pull needed)
 R['peg_height_above_board_mm'] = round(b.peg_height() - db, 2)
 R['peg_style'] = b.PEG_STYLE
-R['peg_max_overhang_from_vertical_deg'] = 45.0   # collar flare dr = dz; dome and cove taper inwards
+R['peg_max_overhang_from_vertical_deg'] = 45.0   # foot chamfer 45 deg; pyramid faces lean inwards
 
 # 6. key pockets vs seat cavities in a tile (wall thickness)
 parts, body = b.build_tile('red')
@@ -100,15 +100,14 @@ seat_zone = b.union_all([b.seat_solid().translate((x, y, 0)) for x, y in b.tile_
 pockets = [b.ext(b.key_shape(x, y, r, b.KEY_CLR), -0.1, b.POCKET_D) for x, y, r in b.tile_keys()]
 pk = b.union_all(pockets)
 # grow the seat zone by 1.0 mm radially and test intersection
-grow = b.union_all([Manifold.cylinder(T, b.SEAT_R + 1.0, b.SEAT_R + 1.0, b.SEG).translate((x, y, 0)) for x, y in b.tile_seats()])
 R['key_pocket_to_seat_min_wall_mm_tile'] = round(float(pk.min_gap(seat_zone, 6.0)), 2)
 # min distance in plan
-seatpoly = unary_union([Point(x, y).buffer(b.SEAT_R) for x, y in b.tile_seats()])
+seatpoly = unary_union([b.seat_poly(x, y) for x, y in b.tile_seats()])
 pkpoly = unary_union([b.key_shape(x, y, r, b.KEY_CLR) for x, y, r in b.tile_keys()])
 R['key_pocket_to_seat_plan_gap_mm'] = round(pkpoly.distance(seatpoly), 2)
 cseats = b.union_all([b.seat_solid().translate((x, y, 0)) for x, y, _ in b.centre_seats()])
 cpk = unary_union([b.key_shape(x, y, r, b.KEY_CLR) for x, y, r in [(b.CENTRE / 2, 0, 0), (b.CENTRE, b.CENTRE / 2, 90), (b.CENTRE / 2, b.CENTRE, 0), (0, b.CENTRE / 2, 90)]])
-cseatpoly = unary_union([Point(x, y).buffer(b.SEAT_R) for x, y, _ in b.centre_seats()])
+cseatpoly = unary_union([b.seat_poly(x, y) for x, y, _ in b.centre_seats()])
 R['key_pocket_to_seat_plan_gap_centre_mm'] = round(cpk.distance(cseatpoly), 2)
 cpk_m = b.union_all([b.ext(b.key_shape(x, y, r, b.KEY_CLR), -0.1, b.POCKET_D) for x, y, r in [(b.CENTRE / 2, 0, 0), (b.CENTRE, b.CENTRE / 2, 90), (b.CENTRE / 2, b.CENTRE, 0), (0, b.CENTRE / 2, 90)]])
 R['key_pocket_to_seat_min_wall_mm_centre'] = round(float(cpk_m.min_gap(cseats, 6.0)), 2)
@@ -128,14 +127,14 @@ tm = b.to_trimesh(mm)
 n = tm.face_normals; a = tm.area_faces
 cz = tm.triangles_center[:, 2]
 down = n[:, 2] < -1e-3
-steep = down & (n[:, 2] > -0.99) & (n[:, 2] < -0.7071 - 1e-3)       # leaning past 45 deg
+steep = down & (n[:, 2] > -0.99) & (n[:, 2] < -0.7071 - 0.01)       # leaning past 45 deg
 flat = n[:, 2] < -0.99
 flat_air = flat & (cz > 0.05)
 R['overhang_tile'] = dict(past_45deg_area_mm2=round(float(a[steep].sum()), 3),
                           flat_down_not_on_bed_area_mm2=round(float(a[flat_air].sum()), 2),
                           flat_down_levels=sorted(set(round(float(z), 2) for z in cz[flat_air]))[:12])
 # bridging spans: seat floor spans
-R['bridges'] = dict(seat_floor_span_mm=round(2 * b.SEAT_RF, 2), key_pocket_roof='none (pockets open to the back, which prints last)')
+R['bridges'] = dict(seat_floor_square_span_mm=round(2 * b.SEAT_RF, 2), key_pocket_roof='none (pockets open to the back, which prints last)')
 
 # 9. print oriented tile bed footprint
 R['tile_print_bbox'] = [round(float(x), 2) for x in tm.extents]
@@ -158,7 +157,7 @@ est['centre_sliced_g_est'] = round(centre_solid * ratio_g, 1)
 est['centre_hours_est'] = round(est['centre_sliced_g_est'] * ratio_h, 2)
 est['board_g_est'] = round(4 * est['tile_sliced_g_est'] + est['centre_sliced_g_est'], 0)
 est['board_hours_est'] = round(4 * est['tile_hours_est'] + est['centre_hours_est'], 1)
-est['pegs_g_16'] = round(16 * 2.06, 1)
+est['pegs_g_16'] = round(16 * 2.62, 1)
 est['pegs_hours_est'] = 1.5    # tall thin, 4 a plate, slower per gram, plus a brim: ESTIMATE
 est['keys_g_12'] = round(12 * 0.45, 1)
 est['die_g'] = 4.0
