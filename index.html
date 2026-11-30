@@ -540,7 +540,7 @@ body[data-page="build"] main>section:not(#build),body[data-page="order"] main>se
 </head>
 <body>
 <div class="ticker"><div class="wrap">
-  <span><i class="led"></i><span id="tickPhase">Pre-orders open Sat 9 Jan, 7 pm</span></span>
+  <span><i class="led"></i><span id="tickPhase">Going live soon</span></span>
   <span id="tickEd"></span>
 </div></div>
 <header>
@@ -684,7 +684,7 @@ const DROP = {total:25, batch:FIRST_BATCH, batchName:"first batch", claimed:0};
    "live"     = normal ordering.
    A missing or broken stock.json always means "waitlist". */
 const PHASES=["waitlist","preorder","live"];
-let PHASE="waitlist", SHIP_FROM="January 2027", PREORDER_NOTE="";
+let PHASE="waitlist", SHIP_FROM="a date we confirm in the chat", PREORDER_NOTE="";
 try{const c=localStorage.getItem("ns-phase");if(PHASES.includes(c))PHASE=c}catch(e){}
 /* Most pieces one customer can put in one order. Admin can set a different number per product. */
 const MAX_PER_ORDER=5, MAX_DEFAULTS={C1:2,P3:2};
@@ -738,7 +738,7 @@ function applyStock(d){
   const o=d&&typeof d==="object"&&!Array.isArray(d)?d:{};
   STOCK={items:o.items&&typeof o.items==="object"&&!Array.isArray(o.items)?o.items:{}};
   PHASE=PHASES.includes(o.phase)?o.phase:"waitlist";
-  SHIP_FROM=str(o.shipFrom,"late January 2027",40);PREORDER_NOTE=str(o.preorderNote,"",160);
+  SHIP_FROM=str(o.shipFrom,"a date we confirm in the chat",40);PREORDER_NOTE=str(o.preorderNote,"",160);
   const dr=o.drop&&typeof o.drop==="object"?o.drop:{};
   DROP.batch=Math.max(1,Math.min(DROP.total,num(dr.batch,FIRST_BATCH)));
   DROP.batchName=str(dr.batchName,"first batch",24);
@@ -1244,7 +1244,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 /* stock is ignored while nothing can be ordered */
 const stockOf=p=>PHASE==="waitlist"?{s:"in",n:null}:(p.id==="C1"&&c1Full()?{s:"out",n:null}:stk(p.id));
 const PH=()=>({
-  waitlist:{tick:"Pre-orders open Sat 9 Jan, 7 pm",list:"Waitlist",add:"Add to waitlist",cta:"Join the waitlist",go:"Join the waitlist",label:"On the waitlist"},
+  waitlist:{tick:"Going live soon",list:"Waitlist",add:"Add to waitlist",cta:"Join the waitlist",go:"Join the waitlist",label:"On the waitlist"},
   preorder:{tick:`Pre-orders open. Shipping from ${SHIP_FROM}`,list:"Pre-order list",add:"Add to pre-order list",cta:"Pre-order on WhatsApp",go:"Pre-order",label:"Pre-order open"},
   live:{tick:"Open for orders",list:"Order list",add:"Add to order list",cta:"Order on WhatsApp",go:"Order",label:"Available now"}}[PHASE]);
 const wa=text=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);
@@ -1320,7 +1320,7 @@ function renderPhase(){
   root.dataset.phase=PHASE;
   $("tickPhase").textContent=L.tick;$("listLbl").textContent=L.list;
   const line=full?"The first batch is full. Ask to be told when the next one opens."
-    :wl?`Pre-orders open Saturday 9 January, 7 pm. The first ${FIRST_N} full sets with board are ${inr(FIRST_PRICE)}. Shipping ${SHIP_FROM}.`
+    :wl?`Going live soon. The first ${FIRST_N} full sets with board are ${inr(FIRST_PRICE)}. Join the waitlist to hear first.`
     :pre?`Pre-orders are open. Ships from ${SHIP_FROM}.${PREORDER_NOTE?" "+PREORDER_NOTE:""}`
     :"Printed to order, one set at a time.";
   $("heroPhase").hidden=!line;$("heroPhase").innerHTML=`<i class="led"></i><span>${esc(line)}</span>`;
@@ -1437,7 +1437,7 @@ function openProduct(id){
   if(p.soon)act=`<div class="pd-ed ph"><i class="led"></i><span>${esc(p.soon)}</span></div>
       <div class="pd-act">${waLink("btn red block",`Hi ${BRAND}, please tell me when ${p.name} (${p.kind}) is available.`,isSecond(p)?"Tell me the day it opens":"Tell me when it lands","pdOrder")}</div>
       <p class="note">Opens WhatsApp with a short message. Nothing is ordered or charged.</p>`;
-  else if(wl)act=`<div class="pd-ed ph"><i class="led"></i><span>Pre-orders open Saturday 9 January, 7 pm. Join the waitlist and you get the first message when they do.</span></div>
+  else if(wl)act=`<div class="pd-ed ph"><i class="led"></i><span>Going live soon. Join the waitlist and you get the first message when pre-orders open.</span></div>
       ${p.art?`${form}${accent}<p class="note">Try your own text above to see it on the piece. Nothing is ordered yet.</p><p class="warn" id="pdWarn" role="alert" hidden></p>`:""}
       <div class="pd-act">${waLink("btn red block",earlyMsg([p.name]),L.cta,"pdOrder")}</div>
       <button class="btn ghost block" type="button" id="pdAdd"${cart.some(it=>it.id===p.id)?" disabled>On your waitlist":">"+L.add}</button>

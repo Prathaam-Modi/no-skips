@@ -11,7 +11,7 @@ Product pictures and blueprints in `img/` are generated from the print files in 
 `stock.json` drives the whole site and is edited from `admin.html` (no code changes needed):
 
 - `phase`: `"waitlist"` (nothing can be ordered, buttons collect early access interest), `"preorder"` (the launch set is orderable as pre-orders) or `"live"`. A missing or broken file means `"waitlist"`.
-- `shipFrom`: text shown in the pre-order phase, for example `"January 2027"`. `preorderNote` is optional.
+- `shipFrom`: text shown in the pre-order phase, for example `"a date we confirm in the chat"`. `preorderNote` is optional.
 - `drop.claimed`: Vol. 01 sets sold. `drop.batch`: sets released so far (first batch is 15 of the 50). `drop.batchName` is optional, default `"first batch"`.
 - `items`: stock per product id, `{"s":"low","n":3}` or `{"s":"out"}`. A missing id means in stock.
 
