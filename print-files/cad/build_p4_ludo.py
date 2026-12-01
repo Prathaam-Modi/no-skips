@@ -121,10 +121,17 @@ def stepped_body(poly, z0=0.0, z1=T):
 
 
 # ---------------------------------------------------------------- glyphs
-def glyph(kind, cx, cy, s=1.0):
-    """Card suit, 14.5 mm tall at s=1 (diamond a touch taller to match the optical weight of the others)."""
+GLYPH_UPRIGHT = True    # True: every yard suit reads upright from the front edge of the board (tiles are turned 90 deg each in the pinwheel,
+                        # so the glyph is counter-rotated in the tile). False: each suit faces its own player.
+
+
+def glyph(kind, cx, cy, s=1.0, rot=0.0):
+    """Card suit, 14.5 mm tall at s=1 (diamond a touch taller to match the optical weight of the others). rot = degrees about its centre."""
     h = 14.5 * s * (1.1 if kind == 'diamond' else 1.0)
-    return affinity.translate(suit(kind, h), cx, cy)
+    g = suit(kind, h)
+    if rot:
+        g = affinity.rotate(g, rot, origin=(0, 0))
+    return affinity.translate(g, cx, cy)
 
 
 # ---------------------------------------------------------------- tri stripes
@@ -216,7 +223,7 @@ def tile_regions(cw, cut=True):
     pad = rsq(pcx, pcy, 60.0, 6.0)
     key = pad.buffer(1.2 + 1.2, join_style=1).difference(pad.buffer(1.2, join_style=1))
     ivo.append(key)
-    g = glyph(GLYPH[cw], pcx, pcy, 1.0)
+    g = glyph(GLYPH[cw], pcx, pcy, 1.0, rot=(-90 * COLOURWAYS.index(cw) if GLYPH_UPRIGHT else 0))
     pr, pi = fill(pad, cw, (pcx, pcy), 17.0)
     if cw == 'red':
         pr = pr.difference(g); ivo.append(g)
@@ -365,19 +372,31 @@ PEG_GLYPH = {'red': 'heart', 'bone': 'diamond', 'night': 'spade', 'tri': 'club'}
 
 
 def suit(kind, h=6.4):
-    """Card suit as a solid shape, h mm tall, centred on the origin (suits: heart, diamond, spade, club)."""
+    """Card suit as a solid shape, h mm tall, centred on the origin (suits: heart, diamond, spade, club).
+    Spade and club carry a flared stem that sticks out below the body so they cannot be read as an upside-down heart / a blob."""
     C = lambda x, y, r: Point(x, y).buffer(r, quad_segs=16)
-    if kind in ('heart', 'spade'):
-        hp = unary_union([Polygon(np.vstack([np.array(c.convex_hull.exterior.coords), [(0, -1.0)]])).convex_hull
-                          for c in (C(-0.5, 0.5, 0.5), C(0.5, 0.5, 0.5))] + [Polygon([(-0.93, 0.3), (0.93, 0.3), (0, -1.0)])])
-        if kind == 'heart':
-            g = hp
-        else:
-            g = unary_union([affinity.scale(hp, 1, -1, origin=(0, 0)), Polygon([(-0.08, -0.4), (0.08, -0.4), (0.3, -1.0), (-0.3, -1.0)])])
+
+    def stem(y_top, y_bot, w_top, w_bot):
+        # concave flare: narrow neck widening to the foot (n points per side, quadratic)
+        n = 10
+        ys = [y_top + (y_bot - y_top) * i / n for i in range(n + 1)]
+        ws = [w_top + (w_bot - w_top) * (i / n) ** 2.2 for i in range(n + 1)]
+        return Polygon([(-w, y) for w, y in zip(ws, ys)] + [(w, y) for w, y in reversed(list(zip(ws, ys)))])
+
+    if kind == 'heart':
+        g = unary_union([Polygon(np.vstack([np.array(c.convex_hull.exterior.coords), [(0, -1.0)]])).convex_hull
+                         for c in (C(-0.5, 0.5, 0.5), C(0.5, 0.5, 0.5))] + [Polygon([(-0.93, 0.3), (0.93, 0.3), (0, -1.0)])])
     elif kind == 'diamond':
         g = Polygon([(0, 1.0), (0.68, 0), (0, -1.0), (-0.68, 0)])
-    else:   # club
-        g = unary_union([C(0, 0.58, 0.42), C(-0.5, -0.12, 0.42), C(0.5, -0.12, 0.42), Polygon([(-0.1, 0.1), (0.1, 0.1), (0.3, -1.0), (-0.3, -1.0)])])
+    elif kind == 'spade':
+        tip = Point(0, 1.0)
+        lobes = [C(-0.50, -0.12, 0.47), C(0.50, -0.12, 0.47)]
+        body = unary_union([unary_union([l, tip]).convex_hull for l in lobes] + [Polygon([(-0.4, 0.0), (0.4, 0.0), (0, 0.9)]), Polygon([(-0.25, -0.30), (0.25, -0.30), (0.25, 0.10), (-0.25, 0.10)])])
+        g = unary_union([body, stem(-0.30, -1.0, 0.13, 0.44)])
+    else:   # club: three leaves, a filled core between them, flared stem
+        top, left, right = (0, 0.58), (-0.53, -0.10), (0.53, -0.10)
+        g = unary_union([C(*top, 0.41), C(*left, 0.41), C(*right, 0.41), Polygon([top, left, right]).buffer(0.1),
+                         stem(-0.05, -1.0, 0.13, 0.44)])
     x0, y0, x1, y1 = g.bounds
     g = affinity.translate(g, -(x0 + x1) / 2, -(y0 + y1) / 2)
     return affinity.scale(g, h / (y1 - y0), h / (y1 - y0), origin=(0, 0)).buffer(0.15, quad_segs=8).buffer(-0.15, quad_segs=8)
