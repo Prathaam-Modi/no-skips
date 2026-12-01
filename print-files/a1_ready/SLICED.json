@@ -1205,66 +1205,66 @@
  },
  "P4_ludo/P4_tile_red.3mf": {
   "ok": true,
-  "time_s": 10963,
+  "time_s": 10961,
   "grams": 106.0,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
    "wall_loops": "3"
   },
-  "hours": 3.05,
+  "hours": 3.04,
   "file": "P4_ludo/P4_tile_red.gcode.3mf"
  },
  "P4_ludo/P4_tile_bone.3mf": {
   "ok": true,
-  "time_s": 10419,
+  "time_s": 10424,
   "grams": 104.0,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
    "wall_loops": "3"
   },
-  "hours": 2.89,
+  "hours": 2.9,
   "file": "P4_ludo/P4_tile_bone.gcode.3mf"
  },
  "P4_ludo/P4_tile_night.3mf": {
   "ok": true,
-  "time_s": 10266,
+  "time_s": 10290,
   "grams": 103.6,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
    "wall_loops": "3"
   },
-  "hours": 2.85,
+  "hours": 2.86,
   "file": "P4_ludo/P4_tile_night.gcode.3mf"
  },
  "P4_ludo/P4_tile_tri.3mf": {
   "ok": true,
-  "time_s": 11406,
-  "grams": 107.2,
+  "time_s": 11455,
+  "grams": 107.4,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
    "wall_loops": "3"
   },
-  "hours": 3.17,
+  "hours": 3.18,
   "file": "P4_ludo/P4_tile_tri.gcode.3mf"
  },
  "P4_ludo/P4_centre.3mf": {
   "ok": true,
-  "time_s": 4217,
-  "grams": 24.6,
+  "time_s": 4194,
+  "grams": 24.3,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
@@ -1278,7 +1278,7 @@
   "time_s": 945,
   "grams": 3.1,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
@@ -1292,7 +1292,7 @@
   "time_s": 3225,
   "grams": 10.6,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1310,7 +1310,7 @@
   "time_s": 3225,
   "grams": 10.6,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1325,10 +1325,10 @@
  },
  "P4_ludo/P4_pegs_night_x4.3mf": {
   "ok": true,
-  "time_s": 3209,
+  "time_s": 3217,
   "grams": 10.6,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1343,10 +1343,10 @@
  },
  "P4_ludo/P4_pegs_tri_x4.3mf": {
   "ok": true,
-  "time_s": 4068,
+  "time_s": 4054,
   "grams": 14.3,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.12",
   "over": {
    "sparse_infill_density": "100%",
@@ -1361,10 +1361,10 @@
  },
  "P4_ludo/P4_coupon_seat.3mf": {
   "ok": true,
-  "time_s": 937,
+  "time_s": 935,
   "grams": 4.4,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
@@ -1378,7 +1378,7 @@
   "time_s": 2884,
   "grams": 13.6,
   "plates": 1,
-  "when": "2026-11-30 22:01 UTC",
+  "when": "2026-12-01 11:58 UTC",
   "layer": "0.20",
   "over": {
    "sparse_infill_density": "15%",
